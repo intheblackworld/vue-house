@@ -1,0 +1,29 @@
+<!--
+src: 'https://網址/',
+title: '標題',
+description: '描述',
+keyword: '關鍵字1,關鍵字2',
+-->
+
+<!-- 基本 SEO 設定 -->
+<title>標題</title>
+<meta name="description" content="描述">
+<meta name="keywords" content="關鍵字1,關鍵字2">
+<link rel="canonical" href="https://網址/">
+
+<!-- Open Graph (社群分享 / LINE / Facebook) -->
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="website">
+<meta property="og:title" content="標題">
+<meta property="og:description" content="描述">
+<meta property="og:site_name" content="標題">
+<meta property="og:url" content="https://網址/">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="標題">
+<meta name="twitter:description" content="描述">
+
+<!-- 結構化資料 / Schema.org -->
+<meta itemprop="name" content="標題">
+<meta itemprop="description" content="描述">

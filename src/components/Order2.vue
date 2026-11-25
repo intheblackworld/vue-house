@@ -75,10 +75,10 @@
             </el-checkbox>
           </div>
           <div style="margin: 0 auto;z-index:2;" v-if="!isMobile" data-aos="fade-down" data-aos-delay="600">
-            <vue-recaptcha :sitekey="info.recaptcha_site_key_v2" @verify="isVerify = true" :loadRecaptchaScript="true"></vue-recaptcha>
+            <vue-recaptcha :sitekey="info.recaptcha_site_key_v2" @verify="onRecaptchaVerify" @expired="onRecaptchaExpired" :loadRecaptchaScript="true"></vue-recaptcha>
           </div>
           <div style="margin: 0 auto;z-index:2;" v-if="isMobile">
-            <vue-recaptcha :sitekey="info.recaptcha_site_key_v2" @verify="isVerify = true" :loadRecaptchaScript="true"></vue-recaptcha>
+            <vue-recaptcha :sitekey="info.recaptcha_site_key_v2" @verify="onRecaptchaVerify" @expired="onRecaptchaExpired" :loadRecaptchaScript="true"></vue-recaptcha>
           </div>
           <el-button class="form-submit flex-c" type="primary" :disabled="!checked" @click="submit" :loading="isSubmit">確認送出</el-button>
         </div>
@@ -175,12 +175,12 @@ export default {
         city: '',
         area: '',
         msg: '',
-        time_start: '',
-        time_end: '',
+        contact_time: '', // 可聯繫時間
       },
       checked: false,
       isSubmit: false,
       isVerify: false, // google 機器人驗證
+      recaptchaToken: '',
       policyVisible: false,
       showValidateDialog: false,
       modal: true,
@@ -194,6 +194,16 @@ export default {
   },
 
   methods: {
+    onRecaptchaVerify(token) {
+      this.isVerify = true
+      this.recaptchaToken = token
+    },
+
+    onRecaptchaExpired() {
+      this.isVerify = false
+      this.recaptchaToken = ''
+    },
+
     showPolicyDialog() {
       this.policyVisible = true
     },
@@ -248,51 +258,104 @@ export default {
         this.isSubmit = false
         return
       }
-      const urlParams = new URLSearchParams(window.location.search)
-      const utmSource = urlParams.get('utm_source')
-      const utmMedium = urlParams.get('utm_medium')
-      const utmContent = urlParams.get('utm_content')
-      const utmCampaign = urlParams.get('utm_campaign')
-      const formData = new FormData()
-      formData.append('name', this.form.name)
-      formData.append('phone', this.form.phone)
-      formData.append('email', this.form.email)
-      formData.append('msg', this.form.msg)
-      // formData.append('time_start', this.form.time_start)
-      // formData.append('time_end', this.form.time_end)
-      formData.append('house', this.form.house)
-      formData.append('type', this.type)
-      formData.append('city', this.form.city)
-      formData.append('area', this.form.area)
-      formData.append('contact_time', this.form.contact_time)
-      formData.append('utm_source', utmSource)
-      formData.append('utm_medium', utmMedium)
-      formData.append('utm_content', utmContent)
-      formData.append('utm_campaign', utmCampaign)
-      const time = new Date()
-      const year = time.getFullYear()
-      const month = time.getMonth() + 1
-      const day = time.getDate()
-      const hour = time.getHours()
-      const min = time.getMinutes()
-      const sec = time.getSeconds()
-      const date = `${year}-${month}-${day} ${hour}:${min}:${sec}`
-      fetch(
-        `https://script.google.com/macros/s/AKfycbyQKCOhxPqCrLXWdxsAaAH06Zwz_p6mZ5swK80USQ/exec?name=${this.form.name}&phone=${this.form.phone}&email=${this.form.email}&house=${this.form.house}&cityarea=${this.form.city}${this.form.area}&msg=${this.form.msg}&utm_source=${utmSource}&utm_medium=${utmMedium}&utm_content=${utmContent}&utm_campaign=${utmCampaign}&date=${date}&campaign_name=${info.caseName}
-      `,
-        {
-          method: 'GET',
-        },
-      )
-      fetch('contact-form.php', {
-        method: 'POST',
-        body: formData,
-      }).then((response) => {
+      if (!this.recaptchaToken) {
+        this.$notify({
+          title: '請完成驗證',
+          message: this.$createElement('i', { style: 'color: #82191d' }, '請勾選「我不是機器人」'),
+        })
         this.isSubmit = false
-        if (response.status === 200) {
-          window.location.href = 'formThanks'
-        }
+        return
+      }
+
+      // ==========================================================
+      // 新發信系統：A（leads.lixin 主要）+ C（GAS 備份試算表），不送 B
+      // ==========================================================
+      const CASE = this.type == 1
+        ? { id: 'ba158142-f370-4273-bc69-0f90262b848e', name: '得邦廣告-建案合作提案' }
+        : { id: 'f2c14474-e9d5-4a69-bb80-5e3822cf5a66', name: '得邦廣告-賞屋諮詢' }
+
+      const urlParams = new URLSearchParams(window.location.search)
+      const utm = {
+        utm_source: urlParams.get('utm_source') || 'null',
+        utm_medium: urlParams.get('utm_medium') || 'null',
+        utm_content: urlParams.get('utm_content') || 'null',
+        utm_campaign: urlParams.get('utm_campaign') || 'null',
+      }
+
+      const msgText = (this.form.msg || '').trim() || '無留言'
+      const email = this.type == 1 ? this.form.email : ''
+      const house = this.type == 0 ? this.form.house : ''
+
+      // ---------- A 系統 (leads.lixin) ----------
+      const extraA = this.type == 0
+        ? { house, contact_time: this.form.contact_time }
+        : { contact_time: this.form.contact_time }
+      const presendA = {
+        caseId: CASE.id,
+        form: Object.assign(
+          {
+            name: this.form.name,
+            phone: this.form.phone,
+            email,
+            city: '',
+            note: msgText,
+          },
+          extraA,
+          utm,
+        ),
+        validation: {
+          siteKey: info.recaptcha_site_key_v2,
+          recaptchaToken: this.recaptchaToken,
+        },
+      }
+
+      // ---------- C 系統 (GAS 備份) ----------
+      const msgParts = []
+      if (house) msgParts.push(`想了解的建案：${house}`)
+      if (this.form.contact_time) msgParts.push(`可聯繫時間：${this.form.contact_time}`)
+      msgParts.push(msgParts.length ? `留言：${msgText}` : msgText)
+
+      // 固定台灣時間（UTC+8），不受訪客電腦時區影響
+      const t = new Date(Date.now() + 8 * 60 * 60 * 1000)
+      const pad = (n) => String(n).padStart(2, '0')
+      const date = `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())} ${pad(t.getUTCHours())}:${pad(t.getUTCMinutes())}:${pad(t.getUTCSeconds())}`
+
+      const scriptParams = new URLSearchParams()
+      scriptParams.append('name', this.form.name)
+      scriptParams.append('phone', this.form.phone)
+      scriptParams.append('email', email)
+      scriptParams.append('cityarea', '')
+      scriptParams.append('msg', msgParts.join(' / '))
+      scriptParams.append('utm_source', utm.utm_source)
+      scriptParams.append('utm_medium', utm.utm_medium)
+      scriptParams.append('utm_content', utm.utm_content)
+      scriptParams.append('utm_campaign', utm.utm_campaign)
+      scriptParams.append('date', date)
+      scriptParams.append('campaign_name', CASE.name)
+
+      const scriptUrl = `https://script.google.com/macros/s/AKfycbyQKCOhxPqCrLXWdxsAaAH06Zwz_p6mZ5swK80USQ/exec?${scriptParams.toString()}`
+
+      // ---------- 發送：C 不等待；A 成功才跳轉 ----------
+      fetch(scriptUrl, { method: 'GET', mode: 'no-cors', keepalive: true }).catch(() => {})
+
+      fetch('https://leads.lixin.com.tw/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(presendA),
+        keepalive: true,
       })
+        .then((resA) => {
+          if (!resA.ok) throw new Error('A not ok: ' + resA.status)
+          window.location.href = 'formThanks'
+        })
+        .catch((err) => {
+          console.error('A 系統送出失敗：', err)
+          this.$notify({
+            title: '送出失敗',
+            message: this.$createElement('i', { style: 'color: #82191d' }, '送出失敗，請稍後再試'),
+          })
+          this.isSubmit = false
+        })
     },
   },
 }

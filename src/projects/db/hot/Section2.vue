@@ -1049,7 +1049,7 @@ export default {
           title: '都廳<br />大院',
           title2: '都廳大院',
           desc: '新北市 | 新北市政特區<br />世界三重 舉世無雙<br />捷運先嗇宮站 豪景2-4房',
-          img: require('../works/23/1.jpg'),
+          img: require('../works/23/2.jpg'),
           isEmpty: false,
           info1: '新北市 | 新北市政特區<br />世界三重 舉世無雙<br />捷運先嗇宮站 豪景2-4房',
           info2: '投資興建：國巨投資股份有限公司<br />規劃坪數：20-44坪',

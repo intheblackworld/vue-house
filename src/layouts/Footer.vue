@@ -1,6 +1,9 @@
 <template>
   <div class="footer">
-     <a href="https://www.lixin.com.tw/" target="_blank"><img src="../assets/img/footerLogo.gif" alt="立炘數位" /></a>
+     
+    <a href="https://www.lixin.com.tw/" target="_blank"
+      ><img class="hover:opacity-50" width="79" height="15" src="https://h35.banner.tw/img/footerlogo.svg" alt="Lixin" srcset=""
+    /></a>
      <a href="https://www.h35.tw/admin/test/login.php" target="_blank">網頁製作</a>
   </div>
 </template>
