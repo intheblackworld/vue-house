@@ -1,29 +1,38 @@
 <!--
-src: 'https://網址/',
-title: '標題',
-description: '描述',
-keyword: '關鍵字1,關鍵字2',
+src: 'https://debang.tw/',
+title: '得邦廣告｜人與房之間最堅固的橋樑｜官網',
+description: '得邦廣告：對於銷售的偏執，絕不妥協，對於客戶以真誠款待。以精緻服務為核心，為消費者全盤規劃、推薦美宅。聯絡電話：(02)2211-3513',
+keyword: '房地產代銷,房地產銷售,廣告企劃,房地產廣告,台北買房',
+image: 'https://debang.tw/og.png',
 -->
 
 <!-- 基本 SEO 設定 -->
-<title>標題</title>
-<meta name="description" content="描述">
-<meta name="keywords" content="關鍵字1,關鍵字2">
-<link rel="canonical" href="https://網址/">
+<title>得邦廣告｜人與房之間最堅固的橋樑｜官網</title>
+<meta name="description" content="得邦廣告：對於銷售的偏執，絕不妥協，對於客戶以真誠款待。以精緻服務為核心，為消費者全盤規劃、推薦美宅。聯絡電話：(02)2211-3513">
+<meta name="keywords" content="房地產代銷,房地產銷售,廣告企劃,房地產廣告,台北買房">
+<link rel="canonical" href="https://debang.tw/">
 
 <!-- Open Graph (社群分享 / LINE / Facebook) -->
 <meta property="og:locale" content="zh_TW">
 <meta property="og:type" content="website">
-<meta property="og:title" content="標題">
-<meta property="og:description" content="描述">
-<meta property="og:site_name" content="標題">
-<meta property="og:url" content="https://網址/">
+<meta property="og:title" content="得邦廣告｜人與房之間最堅固的橋樑｜官網">
+<meta property="og:description" content="得邦廣告：對於銷售的偏執，絕不妥協，對於客戶以真誠款待。以精緻服務為核心，為消費者全盤規劃、推薦美宅。聯絡電話：(02)2211-3513">
+<meta property="og:site_name" content="得邦廣告｜人與房之間最堅固的橋樑｜官網">
+<meta property="og:url" content="https://debang.tw/">
+
+<!-- 社群分享圖片 (LINE / FB 預覽圖) -->
+<meta property="og:image" content="https://debang.tw/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="得邦廣告｜人與房之間最堅固的橋樑｜官網">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="標題">
-<meta name="twitter:description" content="描述">
+<meta name="twitter:title" content="得邦廣告｜人與房之間最堅固的橋樑｜官網">
+<meta name="twitter:description" content="得邦廣告：對於銷售的偏執，絕不妥協，對於客戶以真誠款待。以精緻服務為核心，為消費者全盤規劃、推薦美宅。聯絡電話：(02)2211-3513">
+<meta name="twitter:image" content="https://debang.tw/og.png">
 
 <!-- 結構化資料 / Schema.org -->
-<meta itemprop="name" content="標題">
-<meta itemprop="description" content="描述">
+<meta itemprop="name" content="得邦廣告｜人與房之間最堅固的橋樑｜官網">
+<meta itemprop="description" content="得邦廣告：對於銷售的偏執，絕不妥協，對於客戶以真誠款待。以精緻服務為核心，為消費者全盤規劃、推薦美宅。聯絡電話：(02)2211-3513">
+<meta itemprop="image" content="https://debang.tw/og.png">
