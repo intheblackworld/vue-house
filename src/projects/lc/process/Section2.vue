@@ -1033,6 +1033,18 @@ export default {
           {
             o_title: '2026 立瑾57',
             o_subtitle: '熱銷中',
+            img: require('../process/list/68/1.jpg'),
+            title: '2026/12',
+            subtitle: 'B1FL灌漿',
+            isFinished: true,
+            imgs: [
+              require('../process/list/68/1.jpg'),
+              require('../process/list/68/2.jpg'),
+              require('../process/list/68/3.jpg'),
+              require('../process/list/68/4.jpg'),
+            ]
+          },
+          {
             img: require('../process/list/67/1.jpg'),
             title: '2026/11',
             subtitle: 'B1FL勘驗',
