@@ -1029,10 +1029,22 @@ export default {
             ]
           },
         ],
-        [ //琢渼
+        [ //立瑾57
           {
             o_title: '2026 立瑾57',
             o_subtitle: '熱銷中',
+            img: require('../process/list/67/1.jpg'),
+            title: '2026/11',
+            subtitle: 'B1FL勘驗',
+            isFinished: true,
+            imgs: [
+              require('../process/list/67/1.jpg'),
+              require('../process/list/67/2.jpg'),
+              require('../process/list/67/3.jpg'),
+              require('../process/list/67/4.jpg'),
+            ]
+          },
+          {
             img: require('../process/list/63/1.jpg'),
             title: '2026/5',
             subtitle: '第一撐勘驗',

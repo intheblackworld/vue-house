@@ -1,5 +1,7 @@
 import { isMobile } from '../utils/index'
 export default {
+  caseid: '10ac9a6c-3c35-4e41-bfe2-5d5f9931a462', // A、B 系統共用
+  case_code: 'lc', // 舊後台 B 系統需要
   address: '桃園市桃園區新埔六街97號16樓',
   googleSrc:
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3615.5699101093123!2d121.29992931500591!3d25.014726283981375!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x34681fb1f2d86179%3A0x727c09d7f490ef69!2zMzMw5qGD5ZyS5biC5qGD5ZyS5Y2A5paw5Z-U5YWt6KGXOTfomZ8!5e0!3m2!1szh-TW!2stw!4v1607682826270!5m2!1szh-TW!2stw',

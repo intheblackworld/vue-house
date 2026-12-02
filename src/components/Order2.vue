@@ -36,12 +36,12 @@
             </el-checkbox>
           </div>
           <div style="margin: 0 auto;z-index:2;" v-if="!isMobile" data-aos="fade-down" data-aos-delay="600">
-            <vue-recaptcha :sitekey="info.recaptcha_site_key_v2" @verify="isVerify = true" :loadRecaptchaScript="true"></vue-recaptcha>
+            <vue-recaptcha ref="recaptcha" :sitekey="info.recaptcha_site_key_v2" @verify="onRecaptchaVerify" @expired="onRecaptchaExpired" :loadRecaptchaScript="true"></vue-recaptcha>
           </div>
           <div style="margin: 0 auto;z-index:2;" v-if="isMobile">
-            <vue-recaptcha :sitekey="info.recaptcha_site_key_v2" @verify="isVerify = true" :loadRecaptchaScript="true"></vue-recaptcha>
+            <vue-recaptcha ref="recaptcha" :sitekey="info.recaptcha_site_key_v2" @verify="onRecaptchaVerify" @expired="onRecaptchaExpired" :loadRecaptchaScript="true"></vue-recaptcha>
           </div>
-          <el-button class="form-submit flex-c" type="primary" :disabled="!checked || !isVerify" @click="submit" :loading="isSubmit">確認送出</el-button>
+          <el-button class="form-submit flex-c" type="primary" @click="submit" :loading="isSubmit">確認送出</el-button>
         </div>
         <div class="group">
           <iframe class="google-map" title="googlemap" :src="googleSrc" width="100%" height="535" frameborder="0" style="border: 0" allowfullscreen />
@@ -62,6 +62,7 @@
 </template>
 
 <script>
+// 2026-12 換新發信系統（A + B + C）
 import ContactInfo from '@/components/ContactInfo.vue'
 import PolicyDialog from '@/components/PolicyDialog.vue'
 import info from '@/info'
@@ -69,7 +70,6 @@ import { cityList, renderAreaList } from '@/info/address'
 import { isMobile } from '@/utils'
 import Loading from '@/components/Loading.vue'
 import VueRecaptcha from 'vue-recaptcha'
-import Parallax from 'parallax-js'
 
 export default {
   name: 'order',
@@ -93,26 +93,19 @@ export default {
         city: '',
         area: '',
         msg: '',
+        type: '',
         time_start: '',
         time_end: '',
       },
       checked: false,
       isSubmit: false,
       isVerify: false, // google 機器人驗證
+      recaptchaToken: '',
       policyVisible: false,
       showValidateDialog: false,
     }
   },
 
-  mounted() {
-    const elem = this.$refs.parallax2;
-    if (elem) {
-      var parallaxInstance = new Parallax(elem, {
-        relativeInput: true,
-        selector: '.parallax-item',
-      });
-    }
-  },
   methods: {
     showPolicyDialog() {
       this.policyVisible = true;
@@ -121,105 +114,140 @@ export default {
       this.policyVisible = false;
     },
 
-    alertValidate() {
+    onRecaptchaVerify(token) {
+      this.isVerify = true
+      this.recaptchaToken = token
+    },
+    onRecaptchaExpired() {
+      this.isVerify = false
+      this.recaptchaToken = ''
+    },
+    resetRecaptcha() {
+      this.isVerify = false
+      this.recaptchaToken = ''
+      if (this.$refs.recaptcha && this.$refs.recaptcha.reset) this.$refs.recaptcha.reset()
+    },
+
+    notify(title, text) {
       const h = this.$createElement;
       this.$notify({
-        title: "請填寫必填欄位",
-        message: h(
-          "i",
-          { style: "color: #82191d" },
-          "「姓名、手機」是必填欄位"
-        ),
+        title,
+        message: h("i", { style: "color: #82191d" }, text),
       });
     },
 
-    alertPhoneValidate() {
-      const h = this.$createElement;
-      this.$notify({
-        title: "格式錯誤",
-        message: h("i", { style: "color: #82191d" }, "「手機」需為 10 碼數字"),
-      });
-    },
-
-    submit() {
+    async submit() {
       if (this.isSubmit) return
-      if (!this.isVerify) return
-      if (!this.checked) return
+
+      // 1. 必填檢查（按鈕不鎖，未填的項目跳提醒）
+      const unfill = []
+      if (!this.form.name) unfill.push('姓名')
+      if (!this.form.phone) unfill.push('電話')
+      if (!this.checked) unfill.push('個資告知事項聲明')
+      if (!this.isVerify || !this.recaptchaToken) unfill.push('我不是機器人')
+      if (unfill.length) {
+        this.notify('請填寫必填欄位', `請填寫：${unfill.join('、')}`)
+        return
+      }
+      if (!/^\d{10}$/.test(this.form.phone)) {
+        this.notify('格式錯誤', '「電話」需為 10 碼數字')
+        return
+      }
+
       this.isSubmit = true
-      if (
-        !this.form.name ||
-        !this.form.phone
-        // ||
-        // !this.form.time_start ||
-        // !this.form.time_end
-        // ||
-        // !this.form.email ||
-        // !this.form.city ||
-        // !this.form.area
-      ) {
-        this.alertValidate('「姓名、手機」是必填欄位')
-        this.isSubmit = false;
-        return;
-      }
-      if (this.form.phone.length != 10) {
-        this.alertValidate('手機號碼請填10碼')
-        this.isSubmit = false;
-        return;
-      }
+
       const urlParams = new URLSearchParams(window.location.search)
-      const utmSource = urlParams.get('utm_source')
-      const utmMedium = urlParams.get('utm_medium')
-      const utmContent = urlParams.get('utm_content')
-      const utmCampaign = urlParams.get('utm_campaign')
-      const formData = new FormData()
-      formData.append('name', this.form.name)
-      formData.append('phone', this.form.phone)
-      formData.append('email', this.form.email)
-      formData.append('msg', this.form.msg)
-      formData.append("message", this.form.msg)//case_code 新系統必要
-      formData.append("case_code", "lc")//case_code 新系統必要
-      // formData.append('time_start', this.form.time_start)
-      // formData.append('time_end', this.form.time_end)
-      formData.append('room_type', this.form.type)
-      formData.append('utm_source', utmSource)
-      formData.append('utm_medium', utmMedium)
-      formData.append('utm_content', utmContent)
-      formData.append('utm_campaign', utmCampaign)
-      const time = new Date()
-      const year = time.getFullYear()
-      const month = time.getMonth() + 1
-      const day = time.getDate()
-      const hour = time.getHours()
-      const min = time.getMinutes()
-      const sec = time.getSeconds()
-      const date = `${year}-${month}-${day} ${hour}:${min}:${sec}`
-      fetch(
-        `https://script.google.com/macros/s/AKfycbyQKCOhxPqCrLXWdxsAaAH06Zwz_p6mZ5swK80USQ/exec?name=${this.form.name}&phone=${this.form.phone}&email=${this.form.email}&cityarea=${this.form.city}${this.form.area}&msg=${this.form.msg}&utm_source=${utmSource}&utm_medium=${utmMedium}&utm_content=${utmContent}&utm_campaign=${utmCampaign}&date=${date}&campaign_name=${info.caseName}
-      `,
-        {
-          method: 'GET',
+      const utm = {
+        utm_source: urlParams.get('utm_source') || 'null',
+        utm_medium: urlParams.get('utm_medium') || 'null',
+        utm_content: urlParams.get('utm_content') || 'null',
+        utm_campaign: urlParams.get('utm_campaign') || 'null',
+      }
+
+      // 留言：沒填一律送「無留言」（B 系統留言空白會被擋）
+      const msgText = (this.form.msg || '').trim() || '無留言'
+      // 「想了解的建案」併進留言（B、C 用；A 有獨立欄位）
+      const combinedMsg = this.form.type
+        ? `想了解的建案：${this.form.type} / 留言：${msgText}`
+        : msgText
+
+      // ==========================
+      // A 系統 (leads.lixin - 主要系統)
+      // ==========================
+      const presendA = {
+        caseId: info.caseid,
+        form: {
+          name: this.form.name,
+          phone: this.form.phone,
+          note: msgText,
+          interest_case: this.form.type || '', // 想了解的建案（A 有獨立欄位）
+          ...utm,
         },
-      )
-      //caseid 在index.js裡設定
-        fetch("https://service-sys.lixin.com.tw/reserve/10ac9a6c-3c35-4e41-bfe2-5d5f9931a462", {
-          method: "POST",
-          body: formData,
+        validation: {
+          siteKey: info.recaptcha_site_key_v2,
+          recaptchaToken: this.recaptchaToken,
+        },
+      }
+      if (this.form.email) presendA.form.email = this.form.email
+
+      // ==========================
+      // B 系統 (service-sys - 舊系統，欄位維持原本)
+      // ==========================
+      const presendB = new FormData()
+      presendB.append('name', this.form.name)
+      presendB.append('phone', this.form.phone)
+      presendB.append('email', this.form.email)
+      presendB.append('msg', combinedMsg)
+      presendB.append('message', combinedMsg)
+      presendB.append('case_code', info.case_code)
+      presendB.append('room_type', this.form.type || '')
+      Object.entries(utm).forEach(([k, v]) => presendB.append(k, v))
+
+      // ==========================
+      // C 系統 (Google Apps Script 備份) - 日期固定台灣時間
+      // ==========================
+      const t = new Date(Date.now() + 8 * 60 * 60 * 1000)
+      const pad = (n) => String(n).padStart(2, '0')
+      const date = `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())} ${pad(t.getUTCHours())}:${pad(t.getUTCMinutes())}:${pad(t.getUTCSeconds())}`
+
+      const scriptParams = new URLSearchParams()
+      scriptParams.append('name', this.form.name)
+      scriptParams.append('phone', this.form.phone)
+      scriptParams.append('email', this.form.email || '')
+      scriptParams.append('cityarea', `${this.form.city || ''}${this.form.area || ''}`)
+      scriptParams.append('msg', combinedMsg)
+      Object.entries(utm).forEach(([k, v]) => scriptParams.append(k, v))
+      scriptParams.append('date', date)
+      scriptParams.append('campaign_name', info.caseName || '')
+      const scriptUrl = `https://script.google.com/macros/s/AKfycbyQKCOhxPqCrLXWdxsAaAH06Zwz_p6mZ5swK80USQ/exec?${scriptParams.toString()}`
+
+      try {
+        // C：備份，不等待
+        fetch(scriptUrl, { method: 'GET', mode: 'no-cors', keepalive: true }).catch(() => { })
+
+        // B：過渡期仍使用，不擋跳轉
+        fetch('https://service-sys.lixin.com.tw/reserve/' + info.caseid, {
+          method: 'POST',
+          body: presendB,
+          keepalive: true,
+        }).catch((e) => console.warn('B 系統送出失敗', e))
+
+        // A：主要系統，成功才跳轉
+        const resA = await fetch('https://leads.lixin.com.tw/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(presendA),
+          keepalive: true,
         })
-        .then((response) => {
-          if (response.status === 200) {
-            window.location.href = "formThanks";
-          } else {
-            return response.json().then(err => {
-              console.error("後端錯誤訊息：", err.message || "提交失敗");
-            });
-          }
-        })
-        .catch((error) => {
-          console.error("傳送失敗：", error.message || "無法連線或伺服器錯誤");
-        })
-        .finally(() => {
-          this.sending = false; // 提交結束後設為 false
-        });
+        if (!resA.ok) throw new Error('A not ok')
+
+        window.location.href = 'formThanks'
+      } catch (err) {
+        console.error('A 系統送出失敗:', err)
+        this.notify('送出失敗', '請重新勾選「我不是機器人」後再試一次')
+        this.resetRecaptcha()
+        this.isSubmit = false
+      }
     },
   },
 }

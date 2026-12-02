@@ -1,0 +1,38 @@
+<!--
+src: 'https://lc-h35.tw/',
+title: '立瑾建築機構｜百年建築，將心構築｜官網',
+description: '立瑾建築機構：以人為本，用心建設。致力打造百年穩固、永世怡居的好建築。地址：桃園市桃園區新埔六街97號16樓  聯絡電話：03-356-9188',
+keyword: '立瑾建設,立瑾建築機構,立瑾醞,立瑾way,鴻駿營造,立澄建設、立榮建設',
+image: 'https://lc-h35.tw/og.png',
+-->
+
+<!-- 基本 SEO 設定 -->
+<title>立瑾建築機構｜百年建築，將心構築｜官網</title>
+<meta name="description" content="立瑾建築機構：以人為本，用心建設。致力打造百年穩固、永世怡居的好建築。地址：桃園市桃園區新埔六街97號16樓  聯絡電話：03-356-9188">
+<meta name="keywords" content="立瑾建設,立瑾建築機構,立瑾醞,立瑾way,鴻駿營造,立澄建設、立榮建設">
+<link rel="canonical" href="https://lc-h35.tw/">
+
+<!-- Open Graph (社群分享 / LINE / Facebook) -->
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="website">
+<meta property="og:title" content="立瑾建築機構｜百年建築，將心構築｜官網">
+<meta property="og:description" content="立瑾建築機構：以人為本，用心建設。致力打造百年穩固、永世怡居的好建築。地址：桃園市桃園區新埔六街97號16樓  聯絡電話：03-356-9188">
+<meta property="og:site_name" content="立瑾建築機構｜百年建築，將心構築｜官網">
+<meta property="og:url" content="https://lc-h35.tw/">
+
+<!-- 社群分享圖片 (LINE / FB 預覽圖) -->
+<meta property="og:image" content="https://lc-h35.tw/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="立瑾建築機構｜百年建築，將心構築｜官網">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="立瑾建築機構｜百年建築，將心構築｜官網">
+<meta name="twitter:description" content="立瑾建築機構：以人為本，用心建設。致力打造百年穩固、永世怡居的好建築。地址：桃園市桃園區新埔六街97號16樓  聯絡電話：03-356-9188">
+<meta name="twitter:image" content="https://lc-h35.tw/og.png">
+
+<!-- 結構化資料 / Schema.org -->
+<meta itemprop="name" content="立瑾建築機構｜百年建築，將心構築｜官網">
+<meta itemprop="description" content="立瑾建築機構：以人為本，用心建設。致力打造百年穩固、永世怡居的好建築。地址：桃園市桃園區新埔六街97號16樓  聯絡電話：03-356-9188">
+<meta itemprop="image" content="https://lc-h35.tw/og.png">
