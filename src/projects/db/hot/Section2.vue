@@ -1122,8 +1122,8 @@ export default {
         },
         // 高大新案
         {
-          title: '高大<br />之森2',
-          title2: '高大之森2',
+          title: '高大<br />之上',
+          title2: '高大之上',
           desc: '高雄市｜高雄台積電<br />高大首排 台積地王<br />無敵景觀17-33坪',
           img: require('../works/17/2.jpg'),
           isEmpty: false,
@@ -1164,6 +1164,8 @@ export default {
         },
 
         // 日進學
+        /*
+
         {
           title: '日進學',
           title2: '日進學',
@@ -1185,6 +1187,7 @@ export default {
           hint: '本圖為示意圖,依核准之執照圖說及<br />合約副圖為準,建設公司保有修改權',
           label: '',
         },
+        */
 
         // 高大之森
         //{
