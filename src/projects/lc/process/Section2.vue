@@ -990,10 +990,20 @@ export default {
        ], */
       list: [
         //...Array(18).keys()].map((i) => ({
-        [ //琢渼
+        [ //謙里
           {
             o_title: '2026 謙里',
             o_subtitle: '熱銷中',
+            img: require('../process/list/69/1.jpg'),
+            title: '2026/11',
+            subtitle: 'B1F頂板灌漿',
+            isFinished: true,
+            imgs: [
+              require('../process/list/69/1.jpg'),
+              require('../process/list/69/2.jpg'),
+            ]
+          },
+          {
             img: require('../process/list/66/1.jpg'),
             title: '2026/09',
             subtitle: '大底灌漿',
