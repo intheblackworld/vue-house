@@ -8,8 +8,8 @@ self.__precacheManifest = [
     "url": "/js/abou_ust.93ee81f4.js"
   },
   {
-    "revision": "5e7d60f85811d357fcef",
-    "url": "/js/abou_ust~classic_case~company~hot_case~medias~news.200fa696.js"
+    "revision": "9b5e3dad52fa47bf8030",
+    "url": "/js/abou_ust~classic_case~company~hot_case~medias~news.40f574b3.js"
   },
   {
     "revision": "5d190045650587044185",
@@ -20,12 +20,12 @@ self.__precacheManifest = [
     "url": "/js/abou_ust~classic_case~hot_case~news.f6b5799f.js"
   },
   {
-    "revision": "8be1661ffcfd1710ab2e",
-    "url": "/css/abou_ust~contacts.6772a461.css"
+    "revision": "aeb626ad8e4519e6582b",
+    "url": "/css/abou_ust~contacts.321d7bc0.css"
   },
   {
-    "revision": "8be1661ffcfd1710ab2e",
-    "url": "/js/abou_ust~contacts.f4ae03e9.js"
+    "revision": "aeb626ad8e4519e6582b",
+    "url": "/js/abou_ust~contacts.1a881a4c.js"
   },
   {
     "revision": "6696ccf82efe0976c16e",
@@ -36,12 +36,12 @@ self.__precacheManifest = [
     "url": "/js/about.e09716f9.js"
   },
   {
-    "revision": "3c845efbf25430acb403",
+    "revision": "b88e40c6b06f33cb17ed",
     "url": "/css/app.0901aa1f.css"
   },
   {
-    "revision": "3c845efbf25430acb403",
-    "url": "/js/app.132d1c94.js"
+    "revision": "b88e40c6b06f33cb17ed",
+    "url": "/js/app.2c38c942.js"
   },
   {
     "revision": "63e01a7b6959a172ad37",
@@ -1600,16 +1600,16 @@ self.__precacheManifest = [
     "url": "/img/cloudsea1.60e93c83.jpg"
   },
   {
-    "revision": "f29fef98199e34abadc75f186a5aaf06",
+    "revision": "6c9a5e5167e95894edc00586dabc7c13",
     "url": "/index.html"
-  },
-  {
-    "revision": "d4e90ef62f55d2560d790f610991bae1",
-    "url": "/.htaccess"
   },
   {
     "revision": "dc9077cc2c651a99cbc8102117341c8e",
     "url": "/google3d6eee54d2f3fc35.html"
+  },
+  {
+    "revision": "d4e90ef62f55d2560d790f610991bae1",
+    "url": "/.htaccess"
   },
   {
     "revision": "b81798ad1201c16a82e43a126c8eb988",
@@ -1618,6 +1618,10 @@ self.__precacheManifest = [
   {
     "revision": "735ab4f94fbcd57074377afca324c813",
     "url": "/robots.txt"
+  },
+  {
+    "revision": "e307b07e1ce9ae77ebc2f75c652132fb",
+    "url": "/og.jpg"
   },
   {
     "revision": "b3417d0933b62494f8cce3a08fd910cd",
