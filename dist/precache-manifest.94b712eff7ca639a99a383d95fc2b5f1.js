@@ -1608,23 +1608,23 @@ self.__precacheManifest = [
     "url": "/google3d6eee54d2f3fc35.html"
   },
   {
-    "revision": "d4e90ef62f55d2560d790f610991bae1",
-    "url": "/.htaccess"
-  },
-  {
     "revision": "b81798ad1201c16a82e43a126c8eb988",
     "url": "/favicon.png"
+  },
+  {
+    "revision": "d4e90ef62f55d2560d790f610991bae1",
+    "url": "/.htaccess"
   },
   {
     "revision": "735ab4f94fbcd57074377afca324c813",
     "url": "/robots.txt"
   },
   {
-    "revision": "e307b07e1ce9ae77ebc2f75c652132fb",
-    "url": "/og.jpg"
-  },
-  {
     "revision": "b3417d0933b62494f8cce3a08fd910cd",
     "url": "/sitemap.xml"
+  },
+  {
+    "revision": "e307b07e1ce9ae77ebc2f75c652132fb",
+    "url": "/og.jpg"
   }
 ];
