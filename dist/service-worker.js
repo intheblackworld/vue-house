@@ -14,7 +14,7 @@
 importScripts("https://storage.googleapis.com/workbox-cdn/releases/3.6.3/workbox-sw.js");
 
 importScripts(
-  "/precache-manifest.764116a15604b17dbcae939003bd36c8.js"
+  "/precache-manifest.4307f59a55e68bdf54fb55324c643d29.js"
 );
 
 workbox.core.setCacheNameDetails({prefix: "vue-house"});
