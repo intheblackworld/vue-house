@@ -28,6 +28,7 @@ import Section2 from '@/projects/shin-lan/classic_case/Section2.vue'
 
 export default {
   name: 'classic_case',
+  pageTitle: '經典案例',
   components: {
     Section1,
     Section2,

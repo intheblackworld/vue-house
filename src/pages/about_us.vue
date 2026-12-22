@@ -39,6 +39,8 @@ import Section4 from '@/projects/shin-lan/about_us/Section4.vue'
 import Section5 from '@/projects/shin-lan/about_us/Section5.vue'
 export default {
   name: 'about_us',
+  // SEO：接在「欣聯建設 | 合聯營造-」後面
+  pageTitle: '關於我們',
   components: {
     Section1,
     Section2,

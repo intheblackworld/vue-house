@@ -28,6 +28,7 @@ import Section2 from '@/projects/shin-lan/company/Section2.vue'
 
 export default {
   name: 'company',
+  pageTitle: '企業責任',
   components: {
     Section1,
     Section2,

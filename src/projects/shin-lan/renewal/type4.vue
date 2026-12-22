@@ -37,6 +37,7 @@ import info from '@/info'
 
 export default {
   name: 'renewal-detail',
+  pageTitle: '台北市大同區文昌段都市更新案',
 
   data() {
     return {

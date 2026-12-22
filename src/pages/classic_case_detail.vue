@@ -362,6 +362,12 @@ import { swiper, swiperSlide } from 'vue-awesome-swiper'
 
 export default {
   name: 'section2',
+  // SEO：接在「欣聯建設 | 合聯營造-」後面，自動抓案名
+  pageTitle(route) {
+    const list = route.params.type == 2 ? case_list_2 : case_list_1
+    const item = list[route.params.id - 1]
+    return item ? item.title : '經典案例'
+  },
   mixins: [slider],
 
   components: {

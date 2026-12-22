@@ -28,6 +28,7 @@ import Section2 from '@/projects/shin-lan/medias/Section2.vue'
 
 export default {
   name: 'medias',
+  pageTitle: '影音專區',
   components: {
     Section1,
     Section2,

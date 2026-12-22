@@ -11,8 +11,8 @@
     : current_news.title"></div>
       <div class="news-subtitle" v-if="current_news.subtitle" v-html="current_news.subtitle"></div>
       <div class="news-date">
-        <span v-if="current_news.date">日期：{{ current_news.date }}</span>
-        <span v-if="current_news.author"> 作者：{{ current_news.author }}</span>
+        <span v-if="current_news.date">日期：<span v-html="current_news.date"></span></span>
+        <span v-if="current_news.author"> 作者：<span v-html="current_news.author"></span></span>
       </div>
       <swiper :options="swiperOption" ref="mySwiper" class @slideChangeTransitionEnd="slideChanged"
         v-if="slideList.length > 0">
@@ -338,6 +338,9 @@
   @include md {
     font-size: size-m(14);
   }
+  a {
+    color: #999;
+  }
 
 }
 
@@ -428,6 +431,11 @@ import { swiper, swiperSlide } from 'vue-awesome-swiper'
 
 export default {
   name: 'section2',
+  // SEO：接在「欣聯建設 | 合聯營造-」後面，自動抓消息標題
+  pageTitle(route) {
+    const item = news.find(n => n.id === parseInt(route.params.id))
+    return item ? item.title : '最新消息'
+  },
   mixins: [slider],
 
   components: {

@@ -10,7 +10,6 @@ image: 'https://shin-lan.com/og.jpg',
 <title>欣聯建設 | 合聯營造</title>
 <meta name="description" content="建築不只是良心事業，更是腳踏實地，始終如一的堅持。">
 <meta name="keywords" content="建設公司,都市更新,營造廠,危老重建,台北新北買房">
-<link rel="canonical" href="https://shin-lan.com/">
 
 <!-- Open Graph (社群分享 / LINE / Facebook) -->
 <meta property="og:locale" content="zh_TW">

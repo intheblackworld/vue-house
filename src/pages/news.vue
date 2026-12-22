@@ -28,6 +28,7 @@ import Section2 from '@/projects/shin-lan/news/Section2.vue'
 
 export default {
   name: 'news',
+  pageTitle: '最新消息',
   components: {
     Section1,
     Section2,

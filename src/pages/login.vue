@@ -28,6 +28,8 @@ import Section2 from '@/projects/shin-lan/login/Section2.vue'
 
 export default {
   name: 'login',
+  // SEO：接在「欣聯建設 | 合聯營造-」後面
+  pageTitle: '會員專區',
   components: {
     Section1,
     Section2,

@@ -60,6 +60,8 @@ import info from '@/info'
 
 export default {
   name: 'renewal-detail',
+  // SEO：接在「欣聯建設 | 合聯營造-」後面
+  pageTitle: '台北市信義區永吉段都市更新案',
 
   data() {
     return {

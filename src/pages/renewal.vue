@@ -45,6 +45,11 @@ typeMap.list = () => import('@/projects/shin-lan/renewal/list.vue')
 
 export default {
   name: 'renewal',
+  // SEO：內頁讀取各 typeX.vue 裡設定的 pageTitle，列表頁顯示「都更專區」
+  pageTitle(route) {
+    const page = typeMap[route.query.type]
+    return (page && page.pageTitle) || '都更專區'
+  },
 
   components: {
     Section1

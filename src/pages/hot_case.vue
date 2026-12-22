@@ -28,6 +28,7 @@ import Section2 from '@/projects/shin-lan/hot_case/Section2.vue'
 
 export default {
   name: 'hot_case',
+  pageTitle: '熱銷個案',
   components: {
     Section1,
     Section2,

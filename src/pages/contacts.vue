@@ -28,6 +28,8 @@ import ContactSection from '@/layouts/ContactSection2.vue'
 
 export default {
   name: 'company',
+  // SEO：接在「欣聯建設 | 合聯營造-」後面
+  pageTitle: '聯絡我們',
   components: {
     Section1,
     ContactSection,

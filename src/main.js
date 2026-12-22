@@ -2,6 +2,7 @@ import Vue from 'vue'
 import App from './App.vue'
 import router from '@/router'
 import store from '@/store'
+import setupPageTitle from '@/utils/pageTitle'
 import './registerServiceWorker'
 
 import '@/assets/style/global.scss'
@@ -63,6 +64,8 @@ Vue.use(VueLazyComponent)
 Vue.use(VueRellax)
 Vue.use(Vue2TouchEvents)
 Vue.use(VueSilentbox)
+
+setupPageTitle(router)
 
 new Vue({
   router,
