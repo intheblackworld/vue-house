@@ -36,12 +36,12 @@ self.__precacheManifest = [
     "url": "/js/about.e09716f9.js"
   },
   {
-    "revision": "b88e40c6b06f33cb17ed",
+    "revision": "15ed28dbdf95355a95d9",
     "url": "/css/app.0901aa1f.css"
   },
   {
-    "revision": "b88e40c6b06f33cb17ed",
-    "url": "/js/app.2c38c942.js"
+    "revision": "15ed28dbdf95355a95d9",
+    "url": "/js/app.3e9673a9.js"
   },
   {
     "revision": "63e01a7b6959a172ad37",
@@ -52,12 +52,12 @@ self.__precacheManifest = [
     "url": "/js/chunk-4ffcd95e.790a0d7b.js"
   },
   {
-    "revision": "a9d87a3f24cb1e00b21f",
-    "url": "/css/chunk-c7d61b1c.b05a5926.css"
+    "revision": "3079888e27b57e4f2b8f",
+    "url": "/css/chunk-e5dfbc7c.b05a5926.css"
   },
   {
-    "revision": "a9d87a3f24cb1e00b21f",
-    "url": "/js/chunk-c7d61b1c.db4fa6f0.js"
+    "revision": "3079888e27b57e4f2b8f",
+    "url": "/js/chunk-e5dfbc7c.bae4de0a.js"
   },
   {
     "revision": "3886b4e51f0ae600774d",
@@ -132,12 +132,12 @@ self.__precacheManifest = [
     "url": "/js/news.3146c1c8.js"
   },
   {
-    "revision": "11efcc0a85e0e21a2b4f",
-    "url": "/css/renewal.a3ab2784.css"
+    "revision": "4ebe6a78cdbdcc402982",
+    "url": "/css/renewal.b3a82404.css"
   },
   {
-    "revision": "11efcc0a85e0e21a2b4f",
-    "url": "/js/renewal.61cc9af0.js"
+    "revision": "4ebe6a78cdbdcc402982",
+    "url": "/js/renewal.54b2a50f.js"
   },
   {
     "revision": "47832eee01bf1bb5a092256706bfcf5d",
@@ -236,12 +236,12 @@ self.__precacheManifest = [
     "url": "/img/2.02866ef7.jpg"
   },
   {
-    "revision": "535877f50039c0cb49a6196a5b7517cd",
-    "url": "/fonts/element-icons.535877f5.woff"
-  },
-  {
     "revision": "732389ded34cb9c52dd88271f1345af9",
     "url": "/fonts/element-icons.732389de.ttf"
+  },
+  {
+    "revision": "535877f50039c0cb49a6196a5b7517cd",
+    "url": "/fonts/element-icons.535877f5.woff"
   },
   {
     "revision": "8ba0e2193709672abb00f6056013dc4f",
@@ -466,6 +466,10 @@ self.__precacheManifest = [
   {
     "revision": "4b3d9eb2cb81cafc454314a70cb26058",
     "url": "/img/26.4b3d9eb2.png"
+  },
+  {
+    "revision": "cb4d01e9e7bb35e34ae997cb20dc1b5c",
+    "url": "/img/1.cb4d01e9.jpg"
   },
   {
     "revision": "bd92f2c09f777d99dab32376f0cebf00",
@@ -940,6 +944,10 @@ self.__precacheManifest = [
     "url": "/img/8.4917f4c2.jpg"
   },
   {
+    "revision": "0c1b79883c9b737eba368d3f0194818b",
+    "url": "/img/0.0c1b7988.jpg"
+  },
+  {
     "revision": "4967c01860e488665a3893d5599a6b24",
     "url": "/img/06.4967c018.webp"
   },
@@ -1076,12 +1084,12 @@ self.__precacheManifest = [
     "url": "/img/1.18b81c03.jpg"
   },
   {
-    "revision": "a72458d20139ff9ae38f244cb4ac3cbe",
-    "url": "/img/404-bg.a72458d2.png"
-  },
-  {
     "revision": "83b895381b36762de13a44776987de43",
     "url": "/img/404-bg-m.83b89538.png"
+  },
+  {
+    "revision": "a72458d20139ff9ae38f244cb4ac3cbe",
+    "url": "/img/404-bg.a72458d2.png"
   },
   {
     "revision": "708b3cc0cb554cc1686cb8df3869b282",
@@ -1600,24 +1608,24 @@ self.__precacheManifest = [
     "url": "/img/cloudsea1.60e93c83.jpg"
   },
   {
-    "revision": "6c9a5e5167e95894edc00586dabc7c13",
+    "revision": "b09ff347f8bb066005cb1ad5f5439dcc",
     "url": "/index.html"
-  },
-  {
-    "revision": "dc9077cc2c651a99cbc8102117341c8e",
-    "url": "/google3d6eee54d2f3fc35.html"
-  },
-  {
-    "revision": "b81798ad1201c16a82e43a126c8eb988",
-    "url": "/favicon.png"
   },
   {
     "revision": "d4e90ef62f55d2560d790f610991bae1",
     "url": "/.htaccess"
   },
   {
+    "revision": "dc9077cc2c651a99cbc8102117341c8e",
+    "url": "/google3d6eee54d2f3fc35.html"
+  },
+  {
     "revision": "735ab4f94fbcd57074377afca324c813",
     "url": "/robots.txt"
+  },
+  {
+    "revision": "b81798ad1201c16a82e43a126c8eb988",
+    "url": "/favicon.png"
   },
   {
     "revision": "b3417d0933b62494f8cce3a08fd910cd",
