@@ -2,6 +2,13 @@
 // 欣聯建設Shin-Lan 經典案例
 export const renewal_list = [
   {
+    title: '大安區復興段都更',
+    img: require('@/projects/shin-lan/renewal/type7/0.jpg'),
+    link: '/renewal?type=7',
+    status: '審議中案件',
+    location: '台北市大安區復興段一小段都市更新案',
+  },
+  {
     title: '大安區大安段都更',
     img: require('@/projects/shin-lan/renewal/type6/0.jpg'),
     link: '/renewal?type=6',
@@ -26,7 +33,7 @@ export const renewal_list = [
     title: '新莊區榮富段都更',
     img: require('@/projects/shin-lan/renewal/type3/0.jpg'),
     link: '/renewal?type=3',
-    status: '審議中案件',
+    status: '發佈實施',
     location: '新北市新莊區榮富段都市更新案',
   },
   {
