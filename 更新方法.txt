@@ -1,5 +1,9 @@
 網站更新方法（project/shin-lan）
 1. 修改完成後，先打包。
+npm run output
+git add .
+git commit -m "更新"
+git push origin project/shin-lan
 
 2. 開啟 CMD
 使用 cd 切換到本機 vue-house 專案資料夾（project/shin-lan 分支）。
