@@ -16,7 +16,7 @@
             </div>
           </div>
           <div class="card-content" v-html="case_item.title"></div>
-          <div class="card-status" v-html="case_item.status"></div>
+          <div class="card-status" v-html="case_item.status" :style="{ background: case_item.statusBg, color: case_item.statusColor }"></div>
           <div class="card-location" v-html="case_item.location"></div>
         </div>
       </transition-group>
