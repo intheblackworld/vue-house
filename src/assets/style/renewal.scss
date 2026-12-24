@@ -575,3 +575,15 @@
   }
 }
   */
+
+// 每頁底部的「回都更列表」按鈕
+.back-bottom {
+  clear: both;
+  text-align: right;
+  margin-top: 3em;
+  .pages {
+    float: none;
+    display: inline-block;
+    cursor: pointer;
+  }
+}
